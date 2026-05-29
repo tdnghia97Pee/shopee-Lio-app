@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopee Fee App</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #172033;
+      --muted: #687385;
+      --line: #e4e7ef;
+      --primary: #ee4d2d;
+      --primary-dark: #d83f22;
+      --good: #11895b;
+      --bad: #c0392b;
+      --soft: #fff0eb;
+      --shadow: 0 10px 30px rgba(20, 30, 50, 0.08);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #fff3ee 0%, var(--bg) 260px);
+      color: var(--text);
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 22px 16px 48px;
+    }
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(24px, 4vw, 42px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+    .hero p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      max-width: 720px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: #2b3446;
+    }
+    .hint {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 5px;
+      line-height: 1.35;
+    }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 12px;
+      font-size: 15px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(238, 77, 45, 0.12);
+    }
+    .fees {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 14px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button:hover { background: var(--primary-dark); }
+    button.secondary {
+      background: #eef1f7;
+      color: #1e293b;
+    }
+    button.secondary:hover { background: #e1e6f0; }
+    button.danger {
+      background: #ffe8e4;
+      color: var(--bad);
+    }
+    .result-main {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .price-box {
+      background: linear-gradient(135deg, #ee4d2d, #ff7b54);
+      color: white;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 14px 28px rgba(238, 77, 45, 0.22);
+    }
+    .price-box .label {
+      font-size: 13px;
+      opacity: 0.9;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .price-box .value {
+      font-size: clamp(34px, 6vw, 54px);
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: -0.05em;
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .kpi {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      background: #fbfcff;
+    }
+    .kpi span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .kpi strong {
+      font-size: 18px;
+    }
+    .full {
+      grid-column: 1 / -1;
+      margin-top: 16px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 940px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 10px 9px;
+      text-align: left;
+      font-size: 13px;
+      vertical-align: middle;
+    }
+    th {
+      background: #f7f8fc;
+      color: #334155;
+      font-weight: 900;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+    td input {
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      min-width: 120px;
+    }
+    .money, .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .profit-good { color: var(--good); font-weight: 800; }
+    .profit-bad { color: var(--bad); font-weight: 800; }
+    textarea {
+      min-height: 132px;
+      resize: vertical;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.45;
+    }
+    .note {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+      background: #f7f8fc;
+      border: 1px dashed #d7dce8;
+      padding: 12px;
+      border-radius: 14px;
+      margin-top: 12px;
+    }
+    .formula {
+      font-family: Consolas, Monaco, monospace;
+      background: #101828;
+      color: #f8fafc;
+      padding: 12px;
+      border-radius: 12px;
+      overflow-x: auto;
+      font-size: 12px;
+      margin-top: 12px;
+    }
+    .error-box {
+      display: none;
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: #fff0f0;
+      color: #b42318;
+      border: 1px solid #ffd0d0;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .footer {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+    @media (max-width: 820px) {
+      .hero { display: block; }
+      .badge { margin-top: 14px; }
+      .grid { grid-template-columns: 1fr; }
+      .field-grid, .fees, .kpis { grid-template-columns: 1fr; }
+      .card { padding: 15px; }
+      .actions button { flex: 1 1 auto; }
+      table { min-width: 820px; }
+    }
+    @media print {
+      .actions, .paste-block, .note, .footer { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; }
+    }
+  </style>
+
+  <meta name="theme-color" content="#ee4d2d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Shopee Fee" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-180.png" />
+
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Công cụ tính phí sàn Shopee</h1>
+        <p>Nhập giá gốc và lãi mục tiêu bằng VNĐ. Có thể chỉnh các loại phí khi chính sách thay đổi. Dữ liệu phí được lưu trên trình duyệt của thiết bị đang dùng.</p>
+      </div>
+      <div class="badge">Chạy trên PC & điện thoại</div>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Nhập nhanh 1 sản phẩm</h2>
+        <div class="field-grid">
+          <div>
+            <label for="cost">Giá gốc sản phẩm</label>
+            <input id="cost" inputmode="numeric" value="100000" />
+            <span class="hint">Ví dụ: 100000</span>
+          </div>
+          <div>
+            <label for="profit">Lãi mục tiêu (VNĐ)</label>
+            <input id="profit" inputmode="numeric" value="10000" />
+            <span class="hint">Ví dụ muốn lời 10.000 thì nhập 10000</span>
+          </div>
+          <div>
+            <label for="rounding">Làm tròn giá bán</label>
+            <select id="rounding">
+              <option value="1">Không làm tròn</option>
+              <option value="100">Làm tròn lên 100đ</option>
+              <option value="500">Làm tròn lên 500đ</option>
+              <option value="1000" selected>Làm tròn lên 1.000đ</option>
+              <option value="5000">Làm tròn lên 5.000đ</option>
+            </select>
+          </div>
+          <div>
+            <label for="extraDiscount">Dự phòng giảm giá thêm</label>
+            <input id="extraDiscount" inputmode="decimal" value="0" />
+            <span class="hint">Nhập % dự phòng nếu thường giảm thêm, ví dụ 5</span>
+          </div>
+        </div>
+        <div class="actions">
+          <button onclick="calculateSingle()">Tính giá bán</button>
+          <button class="secondary" onclick="copySingleResult()">Copy kết quả</button>
+        </div>
+        <div class="formula">
+          Giá bán = (Giá gốc + Lãi mục tiêu + Phí cố định) / (1 - Tổng phí % - Dự phòng giảm giá %)
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Kết quả</h2>
+        <div class="result-main">
+          <div class="price-box">
+            <div class="label">Giá bán đề xuất</div>
+            <div id="suggestedPrice" class="value">0đ</div>
+          </div>
+          <div id="errorMsg" class="error-box"></div>
+          <div class="kpis">
+            <div class="kpi"><span>Tổng phí %</span><strong id="totalPercent">0%</strong></div>
+            <div class="kpi"><span>Phí cố định</span><strong id="fixedFeeView">0đ</strong></div>
+            <div class="kpi"><span>Tổng phí ước tính</span><strong id="totalFeeView">0đ</strong></div>
+            <div class="kpi"><span>Lãi thực nhận</span><strong id="netProfitView">0đ</strong></div>
+            <div class="kpi"><span>Tiền thu sau phí</span><strong id="netReceiveView">0đ</strong></div>
+            <div class="kpi"><span>Biên lãi / giá gốc</span><strong id="profitRateView">0%</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card full">
+        <h2>3. Chỉnh cấu hình phí</h2>
+        <div class="fees">
+          <div>
+            <label>Phí cố định sàn (%)</label>
+            <input id="feeFixedPercent" inputmode="decimal" value="16.5" />
+          </div>
+          <div>
+            <label>Phí dịch vụ Voucher XTRA (%)</label>
+            <input id="feeVoucher" inputmode="decimal" value="5.5" />
+          </div>
+          <div>
+            <label>Phí xử lý giao dịch (%)</label>
+            <input id="feeTransaction" inputmode="decimal" value="6" />
+          </div>
+          <div>
+            <label>Thuế (%)</label>
+            <input id="feeTax" inputmode="decimal" value="1.5" />
+          </div>
+          <div>
+            <label>QC và Vận hành (%)</label>
+            <input id="feeOperation" inputmode="decimal" value="15" />
+          </div>
+          <div>
+            <label>Phí hạ tầng/dịch vụ cố định (VNĐ/đơn)</label>
+            <input id="feeFixedAmount" inputmode="numeric" value="3000" />
+          </div>
+        </div>
+        <div class="actions">
+          <button onclick="saveSettings()">Lưu cấu hình phí</button>
+          <button class="secondary" onclick="loadSettings()">Tải cấu hình đã lưu</button>
+          <button class="danger" onclick="resetSettings()">Khôi phục mặc định</button>
+        </div>
+        <div class="note">Khi Shopee thay đổi phí, chỉ cần sửa các ô ở mục này rồi bấm “Lưu cấu hình phí”. Cấu hình sẽ lưu trên thiết bị hiện tại.</div>
+      </section>
+
+      <section class="card full">
+        <h2>4. Tính hàng loạt sản phẩm</h2>
+        <div class="paste-block">
+          <label>Dán dữ liệu từ Excel</label>
+          <textarea id="pasteArea" placeholder="Dán theo thứ tự cột:
+Tên sản phẩm    Phân loại    Giá gốc    Lãi mục tiêu
+Kẹp tóc A       Màu đỏ       12000      5000"></textarea>
+          <div class="actions">
+            <button onclick="pasteRows()">Dán vào bảng</button>
+            <button class="secondary" onclick="addRow()">Thêm dòng</button>
+            <button class="secondary" onclick="exportCSV()">Xuất CSV</button>
+            <button class="danger" onclick="clearRows()">Xóa bảng</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table id="bulkTable">
+            <thead>
+              <tr>
+                <th style="width: 260px;">Tên sản phẩm</th>
+                <th style="width: 180px;">Phân loại</th>
+                <th class="money">Giá gốc</th>
+                <th class="money">Lãi mục tiêu</th>
+                <th class="money">Giá bán đề xuất</th>
+                <th class="money">Tổng phí</th>
+                <th class="money">Tiền thu sau phí</th>
+                <th class="money">Lãi thực nhận</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="bulkBody"></tbody>
+          </table>
+        </div>
+        <div class="note">Có thể copy 4 cột từ Excel rồi dán trực tiếp vào ô trên. Nếu chỉ có 3 cột `Tên sản phẩm | Phân loại | Giá gốc`, tool sẽ tự để lãi mục tiêu = 0 và bạn chỉnh lại sau.</div>
+      </section>
+    </div>
+
+    <div class="footer">
+      Công thức dựa trên phí mặc định: 16.5% + 5.5% + 6% + 1.5% + 15% + 3.000 VNĐ/đơn. Đây là công cụ tính nội bộ, nên kiểm tra lại khi chính sách sàn thay đổi.
+    </div>
+  </div>
+
+  <script>
+    const DEFAULTS = {
+      feeFixedPercent: 16.5,
+      feeVoucher: 5.5,
+      feeTransaction: 6,
+      feeTax: 1.5,
+      feeOperation: 15,
+      feeFixedAmount: 3000,
+      rounding: 1000,
+      extraDiscount: 0
+    };
+
+    const feeIds = ["feeFixedPercent","feeVoucher","feeTransaction","feeTax","feeOperation","feeFixedAmount"];
+
+    function parseNum(value) {
+      if (value === undefined || value === null) return 0;
+      let s = String(value).trim().replace(/\s/g, "");
+      if (!s) return 0;
+
+      // Cho phép nhập tiền kiểu Việt Nam: 100.000 / 100,000 / 1.000.000
+      // Đồng thời cho phép nhập % thập phân: 16.5 / 16,5 / 1.5 / 1,5
+      s = s.replace(/[^0-9,\.\-+]/g, "");
+      const hasComma = s.includes(",");
+      const hasDot = s.includes(".");
+
+      if (hasComma && hasDot) {
+        const lastComma = s.lastIndexOf(",");
+        const lastDot = s.lastIndexOf(".");
+        if (lastComma > lastDot) {
+          // Ví dụ: 1.000,5 => 1000.5
+          s = s.replace(/\./g, "").replace(",", ".");
+        } else {
+          // Ví dụ: 1,000.5 => 1000.5
+          s = s.replace(/,/g, "");
+        }
+      } else if (hasComma) {
+        const parts = s.split(",");
+        if (parts.length === 2 && parts[1].length <= 2) {
+          // Ví dụ: 16,5 => 16.5
+          s = parts[0].replace(/\./g, "") + "." + parts[1];
+        } else {
+          // Ví dụ: 100,000 => 100000
+          s = s.replace(/,/g, "");
+        }
+      } else if (hasDot) {
+        const parts = s.split(".");
+        if (parts.length === 2 && parts[1].length <= 2) {
+          // Ví dụ: 16.5 => 16.5
+          s = s;
+        } else {
+          // Ví dụ: 100.000 hoặc 1.000.000 => 100000 / 1000000
+          s = s.replace(/\./g, "");
+        }
+      }
+
+      const n = Number(s);
+      return isNaN(n) ? 0 : n;
+    }
+
+    function formatMoney(n) {
+      const value = Math.round(Number(n) || 0);
+      return value.toLocaleString("vi-VN") + "đ";
+    }
+
+    function formatPercent(n) {
+      return (Math.round((Number(n) || 0) * 100) / 100).toLocaleString("vi-VN") + "%";
+    }
+
+    function getSettings() {
+      return {
+        feeFixedPercent: parseNum(document.getElementById("feeFixedPercent").value),
+        feeVoucher: parseNum(document.getElementById("feeVoucher").value),
+        feeTransaction: parseNum(document.getElementById("feeTransaction").value),
+        feeTax: parseNum(document.getElementById("feeTax").value),
+        feeOperation: parseNum(document.getElementById("feeOperation").value),
+        feeFixedAmount: parseNum(document.getElementById("feeFixedAmount").value),
+        rounding: parseNum(document.getElementById("rounding").value) || 1,
+        extraDiscount: parseNum(document.getElementById("extraDiscount").value)
+      };
+    }
+
+    function totalPercent(settings) {
+      return settings.feeFixedPercent + settings.feeVoucher + settings.feeTransaction + settings.feeTax + settings.feeOperation + settings.extraDiscount;
+    }
+
+    function roundUp(value, step) {
+      step = Number(step) || 1;
+      if (step <= 1) return Math.ceil(value);
+      return Math.ceil(value / step) * step;
+    }
+
+    function compute(cost, profit, settings) {
+      const p = totalPercent(settings) / 100;
+      if (p >= 1) {
+        return { error: "Tổng phí % phải nhỏ hơn 100%" };
+      }
+      const rawPrice = (cost + profit + settings.feeFixedAmount) / (1 - p);
+      const suggested = roundUp(rawPrice, settings.rounding);
+      const percentFee = suggested * p;
+      const fixedFee = settings.feeFixedAmount;
+      const totalFee = percentFee + fixedFee;
+      const netReceive = suggested - totalFee;
+      const netProfit = netReceive - cost;
+      return { rawPrice, suggested, percentFee, fixedFee, totalFee, netReceive, netProfit };
+    }
+
+    function calculateSingle() {
+      const cost = parseNum(document.getElementById("cost").value);
+      const profit = parseNum(document.getElementById("profit").value);
+      const settings = getSettings();
+      const r = compute(cost, profit, settings);
+      const errorEl = document.getElementById("errorMsg");
+
+      if (r.error) {
+        errorEl.textContent = r.error + ". Hãy kiểm tra lại các ô phí %, ví dụ phí cố định nhập 16.5 hoặc 16,5 chứ không nhập 165.";
+        errorEl.style.display = "block";
+        document.getElementById("suggestedPrice").textContent = "—";
+        document.getElementById("totalPercent").textContent = formatPercent(totalPercent(settings));
+        document.getElementById("fixedFeeView").textContent = formatMoney(settings.feeFixedAmount);
+        return;
+      }
+
+      errorEl.style.display = "none";
+      document.getElementById("suggestedPrice").textContent = formatMoney(r.suggested);
+      document.getElementById("totalPercent").textContent = formatPercent(totalPercent(settings));
+      document.getElementById("fixedFeeView").textContent = formatMoney(settings.feeFixedAmount);
+      document.getElementById("totalFeeView").textContent = formatMoney(r.totalFee);
+      document.getElementById("netProfitView").textContent = formatMoney(r.netProfit);
+      document.getElementById("netProfitView").className = r.netProfit >= 0 ? "profit-good" : "profit-bad";
+      document.getElementById("netReceiveView").textContent = formatMoney(r.netReceive);
+      document.getElementById("profitRateView").textContent = cost > 0 ? formatPercent((r.netProfit / cost) * 100) : "0%";
+      recalcRows();
+    }
+
+    function saveSettings() {
+      const s = getSettings();
+      localStorage.setItem("shopeeFeeSettings", JSON.stringify(s));
+      alert("Đã lưu cấu hình phí trên thiết bị này.");
+      calculateSingle();
+    }
+
+    function loadSettings() {
+      const saved = localStorage.getItem("shopeeFeeSettings");
+      if (!saved) {
+        alert("Chưa có cấu hình đã lưu.");
+        return;
+      }
+      const s = JSON.parse(saved);
+      applySettings(s);
+      calculateSingle();
+    }
+
+    function resetSettings() {
+      applySettings(DEFAULTS);
+      localStorage.removeItem("shopeeFeeSettings");
+      calculateSingle();
+    }
+
+    function applySettings(s) {
+      feeIds.forEach(id => {
+        document.getElementById(id).value = s[id] ?? DEFAULTS[id];
+      });
+      document.getElementById("rounding").value = s.rounding ?? DEFAULTS.rounding;
+      document.getElementById("extraDiscount").value = s.extraDiscount ?? DEFAULTS.extraDiscount;
+    }
+
+    function copySingleResult() {
+      const cost = parseNum(document.getElementById("cost").value);
+      const profit = parseNum(document.getElementById("profit").value);
+      const settings = getSettings();
+      const r = compute(cost, profit, settings);
+      if (r.error) {
+        alert(r.error + ". Hãy kiểm tra lại các ô phí %.");
+        return;
+      }
+
+      const text = [
+        "Giá gốc: " + formatMoney(cost),
+        "Lãi mục tiêu: " + formatMoney(profit),
+        "Tổng phí %: " + formatPercent(totalPercent(settings)),
+        "Phí cố định: " + formatMoney(settings.feeFixedAmount),
+        "Giá bán đề xuất: " + formatMoney(r.suggested),
+        "Lãi thực nhận: " + formatMoney(r.netProfit)
+      ].join("\n");
+
+      navigator.clipboard?.writeText(text).then(() => alert("Đã copy kết quả."), () => alert(text));
+    }
+
+    function addRow(data = {}) {
+      const tbody = document.getElementById("bulkBody");
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><input value="${escapeHtml(data.name || "")}" oninput="saveRows()"></td>
+        <td><input value="${escapeHtml(data.variant || "")}" oninput="saveRows()"></td>
+        <td><input class="money-input" inputmode="numeric" value="${data.cost ?? ""}" oninput="recalcRows()"></td>
+        <td><input class="money-input" inputmode="numeric" value="${data.profit ?? ""}" oninput="recalcRows()"></td>
+        <td class="money suggested">0đ</td>
+        <td class="money totalfee">0đ</td>
+        <td class="money netreceive">0đ</td>
+        <td class="money netprofit">0đ</td>
+        <td><button class="danger" onclick="this.closest('tr').remove(); saveRows();">Xóa</button></td>
+      `;
+      tbody.appendChild(tr);
+      recalcRows();
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function pasteRows() {
+      const text = document.getElementById("pasteArea").value.trim();
+      if (!text) return;
+      const lines = text.split(/\r?\n/).filter(Boolean);
+      let added = 0;
+
+      lines.forEach((line, idx) => {
+        let parts = line.split("\t");
+        if (parts.length < 3) parts = line.split(",");
+        if (parts.length < 3) return;
+
+        const maybeHeader = parts.join(" ").toLowerCase();
+        if (idx === 0 && (maybeHeader.includes("tên") || maybeHeader.includes("gia") || maybeHeader.includes("giá"))) {
+          const hasNumber = parts.some(p => /\d/.test(p));
+          if (!hasNumber) return;
+        }
+
+        addRow({
+          name: parts[0]?.trim() || "",
+          variant: parts[1]?.trim() || "",
+          cost: parts[2]?.trim() || "",
+          profit: parts[3]?.trim() || ""
+        });
+        added += 1;
+      });
+
+      document.getElementById("pasteArea").value = "";
+      if (added === 0) alert("Chưa nhận được dữ liệu hợp lệ. Hãy dán tối thiểu 3 cột: Tên sản phẩm | Phân loại | Giá gốc.");
+      saveRows();
+    }
+
+    function recalcRows() {
+      const settings = getSettings();
+      const rows = document.querySelectorAll("#bulkBody tr");
+      rows.forEach(tr => {
+        const inputs = tr.querySelectorAll("input");
+        const cost = parseNum(inputs[2].value);
+        const profit = parseNum(inputs[3].value);
+        const r = compute(cost, profit, settings);
+        if (r.error) return;
+        tr.querySelector(".suggested").textContent = formatMoney(r.suggested);
+        tr.querySelector(".totalfee").textContent = formatMoney(r.totalFee);
+        tr.querySelector(".netreceive").textContent = formatMoney(r.netReceive);
+        const profitCell = tr.querySelector(".netprofit");
+        profitCell.textContent = formatMoney(r.netProfit);
+        profitCell.className = "money netprofit " + (r.netProfit >= 0 ? "profit-good" : "profit-bad");
+      });
+      saveRows();
+      calculateHeaderOnly();
+    }
+
+    function calculateHeaderOnly() {
+      const settings = getSettings();
+      document.getElementById("totalPercent").textContent = formatPercent(totalPercent(settings));
+      document.getElementById("fixedFeeView").textContent = formatMoney(settings.feeFixedAmount);
+    }
+
+    function saveRows() {
+      const rows = [...document.querySelectorAll("#bulkBody tr")].map(tr => {
+        const i = tr.querySelectorAll("input");
+        return { name: i[0].value, variant: i[1].value, cost: i[2].value, profit: i[3].value };
+      });
+      localStorage.setItem("shopeeBulkRows", JSON.stringify(rows));
+    }
+
+    function loadRows() {
+      const saved = localStorage.getItem("shopeeBulkRows");
+      if (!saved) {
+        addRow({ name: "", variant: "", cost: "", profit: "" });
+        return;
+      }
+      try {
+        const rows = JSON.parse(saved);
+        if (!rows.length) addRow({ name: "", variant: "", cost: "", profit: "" });
+        rows.forEach(addRow);
+      } catch {
+        addRow({ name: "", variant: "", cost: "", profit: "" });
+      }
+    }
+
+    function clearRows() {
+      if (!confirm("Xóa toàn bộ bảng hàng loạt?")) return;
+      document.getElementById("bulkBody").innerHTML = "";
+      localStorage.removeItem("shopeeBulkRows");
+      addRow();
+    }
+
+    function exportCSV() {
+      const settings = getSettings();
+      const headers = ["Tên sản phẩm","Phân loại","Giá gốc","Lãi mục tiêu","Giá bán đề xuất","Tổng phí","Tiền thu sau phí","Lãi thực nhận"];
+      const rows = [headers];
+
+      document.querySelectorAll("#bulkBody tr").forEach(tr => {
+        const i = tr.querySelectorAll("input");
+        const cost = parseNum(i[2].value);
+        const profit = parseNum(i[3].value);
+        const r = compute(cost, profit, settings);
+        rows.push([
+          i[0].value,
+          i[1].value,
+          Math.round(cost),
+          Math.round(profit),
+          Math.round(r.suggested),
+          Math.round(r.totalFee),
+          Math.round(r.netReceive),
+          Math.round(r.netProfit)
+        ]);
+      });
+
+      const csv = rows.map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ket_qua_tinh_phi_shopee.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    ["cost","profit","rounding","extraDiscount",...feeIds].forEach(id => {
+      document.addEventListener("input", e => {
+        if (e.target && e.target.id === id) calculateSingle();
+      });
+      document.addEventListener("change", e => {
+        if (e.target && e.target.id === id) calculateSingle();
+      });
+    });
+
+    window.addEventListener("load", () => {
+      const saved = localStorage.getItem("shopeeFeeSettings");
+      if (saved) {
+        try { applySettings(JSON.parse(saved)); } catch { applySettings(DEFAULTS); }
+      } else {
+        applySettings(DEFAULTS);
+      }
+      loadRows();
+      calculateSingle();
+    });
+  </script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./service-worker.js").catch(function (err) {
+          console.log("Service worker registration failed:", err);
+        });
+      });
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,24 @@
+CÔNG CỤ TÍNH PHÍ SHOPEE - BẢN APP PWA
+
+Đây là bản web app/PWA. Sau khi đưa lên mạng bằng Netlify, Vercel hoặc GitHub Pages, bạn có thể cài lên iPhone như app.
+
+CÁCH CÀI TRÊN IPHONE SAU KHI CÓ LINK WEB:
+1. Mở link bằng Safari.
+2. Bấm nút Chia sẻ.
+3. Chọn "Thêm vào Màn hình chính".
+4. Đặt tên app, ví dụ "Shopee Fee".
+5. Bấm Thêm.
+6. Sau đó icon sẽ nằm ngoài màn hình chính như app.
+
+CÁCH ĐƯA LÊN NETLIFY NHANH NHẤT:
+1. Vào netlify.com bằng máy tính.
+2. Đăng nhập.
+3. Chọn "Add new site" hoặc "Deploy manually".
+4. Kéo thả nguyên thư mục hoặc file ZIP này lên Netlify.
+5. Netlify sẽ tạo một link web.
+6. Mở link đó trên iPhone bằng Safari rồi "Thêm vào Màn hình chính".
+
+LƯU Ý:
+- iPhone không cho cài trực tiếp file .html thành app thật.
+- Muốn app chạy như app iPhone, cần có link HTTPS.
+- Bản này có thể dùng offline sau lần mở đầu tiên, nếu trình duyệt đã cache xong.
